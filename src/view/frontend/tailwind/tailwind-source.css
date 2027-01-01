@@ -41,6 +41,11 @@
     width: 4rem;
 }
 
+/* themes before Hyvä 1.4 give the fields of options a margin with a more specific rule */
+.field.choice .bundle-mix-control .bundle-mix-quantity {
+    margin: 0;
+}
+
 .bundle-mix-message[hidden] {
     display: none;
 }
