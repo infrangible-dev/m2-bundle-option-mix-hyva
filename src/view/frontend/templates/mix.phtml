@@ -1,0 +1,29 @@
+<?php
+
+declare(strict_types=1);
+
+/**
+ * @author      Andreas Knollmann
+ * @copyright   Copyright (c) 2014-2026 Softwareentwicklung Andreas Knollmann
+ * @license     http://www.opensource.org/licenses/mit-license.php MIT
+ */
+
+use Infrangible\BundleOptionMix\Block\Mix;
+use Magento\Framework\Escaper;
+
+/** @var Mix $block */
+/** @var Escaper $escaper */
+
+$config = $block->getConfig();
+$scriptUrl = $block->getViewFileUrl('Infrangible_BundleOptionMixHyva::js/mix.js');
+?>
+<?php if ($config !== ''): ?>
+    <div class="bundle-mix-message message notice" role="status" hidden
+         data-bundle-mix="<?= $escaper->escapeHtmlAttr($config) ?>"
+         data-text-quantity="<?= $escaper->escapeHtmlAttr(__('Quantity')) ?>"
+         data-text-decrease="<?= $escaper->escapeHtmlAttr(__('Decrease')) ?>"
+         data-text-increase="<?= $escaper->escapeHtmlAttr(__('Increase')) ?>"
+         data-text-missing="<?= $escaper->escapeHtmlAttr(__('Pieces still to select: %1')) ?>"
+         data-text-too-many="<?= $escaper->escapeHtmlAttr(__('Pieces too many: %1')) ?>"></div>
+    <script src="<?= $escaper->escapeUrl($scriptUrl) ?>" defer></script>
+<?php endif; ?>
