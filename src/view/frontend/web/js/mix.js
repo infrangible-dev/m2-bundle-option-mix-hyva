@@ -54,6 +54,7 @@
      */
     function getBundleOptions() {
         const element = message.closest('[x-data]'),
+            // eslint-disable-next-line infrangible/known-window-properties -- Hyvä writes it into its pages
             data = element && window.Alpine ? window.Alpine.$data(element) : null;
 
         return data && data.optionConfig ? data : null;
